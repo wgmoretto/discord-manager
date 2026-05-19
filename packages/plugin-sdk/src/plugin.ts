@@ -11,7 +11,12 @@ export type StopReason =
   | 'config_change_requires_restart';
 
 export interface Plugin<C extends PluginConfig = PluginConfig> {
-  readonly configSchema: z.ZodType<C>;
+  /**
+   * Zod schema that parses arbitrary JSON into the typed config. The host
+   * always runs `configSchema.parse(...)` before `configure` so plugins can
+   * rely on the result being shaped exactly like `C` (including defaults).
+   */
+  readonly configSchema: z.ZodType<C, z.ZodTypeDef, unknown>;
 
   install?(ctx: PluginContext<C>): Promise<void>;
   configure(ctx: PluginContext<C>, oldConfig: C | null, newConfig: C): Promise<void>;
