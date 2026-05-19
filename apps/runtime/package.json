@@ -1,0 +1,32 @@
+{
+  "name": "@discord-manager/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Node worker host: gateway client + plugin loader (per ADR-0001).",
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rimraf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@discord-manager/core": "workspace:*",
+    "@discord-manager/plugin-sdk": "workspace:*",
+    "discord.js": "14.17.3",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@discord-manager/config": "workspace:*",
+    "@types/node": "22.10.2",
+    "eslint": "9.17.0",
+    "rimraf": "6.0.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}
