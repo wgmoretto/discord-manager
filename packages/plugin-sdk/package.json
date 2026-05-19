@@ -10,6 +10,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js"
+    },
+    "./internal/ipc": {
+      "types": "./dist/internal/ipc.d.ts",
+      "import": "./dist/internal/ipc.js"
+    },
+    "./internal/worker-entry": {
+      "types": "./dist/internal/worker-entry.d.ts",
+      "import": "./dist/internal/worker-entry.js"
     }
   },
   "files": ["dist", "src"],

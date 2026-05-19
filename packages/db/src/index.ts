@@ -15,9 +15,10 @@ export function loadDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 }
 
 /**
- * Placeholder until WGM-18 lands the Prisma schema and client wrapper.
- * Importers can use the type-shape today; the real implementation will be
- * a Prisma client extended with tenant scoping middleware.
+ * Placeholder until WGM-18 lands the Prisma client wrapper. The Prisma
+ * schema for the host-side tables (tenant_plugin_install,
+ * tenant_plugin_config, tenant_plugin_audit) ships in
+ * prisma/schema.prisma so the table shape is reviewable today.
  */
 export interface DbClient {
   readonly config: DatabaseConfig;

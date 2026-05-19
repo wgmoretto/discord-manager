@@ -1,0 +1,60 @@
+// Discord Manager — host-side schema.
+//
+// MVP scope (WGM-22): three small tables backing the plugin host. The full
+// multi-tenancy decision (schema-per-tenant vs row-level RLS) lands in WGM-18
+// and may reshape `tenants` + plugin storage; these three host tables are
+// independent and will not move.
+//
+// Datasource + generator are intentionally left commented until WGM-18
+// chooses the database client wiring. The file is committed so the migration
+// names and column types are reviewed early.
+
+// datasource db {
+//   provider = "postgresql"
+//   url      = env("DATABASE_URL")
+// }
+
+// generator client {
+//   provider = "prisma-client-js"
+// }
+
+model TenantPluginInstall {
+  tenantId        String              @map("tenant_id")
+  pluginId        String              @map("plugin_id")
+  pluginVersion   String              @map("plugin_version")
+  installedAt     DateTime            @default(now()) @map("installed_at")
+  status          String              // installed | paused_crashloop | paused_quarantine | uninstalled
+  configs         TenantPluginConfig?
+  audits          TenantPluginAudit[]
+
+  @@id([tenantId, pluginId])
+  @@map("tenant_plugin_install")
+}
+
+model TenantPluginConfig {
+  tenantId  String   @map("tenant_id")
+  pluginId  String   @map("plugin_id")
+  config    Json
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  install TenantPluginInstall @relation(fields: [tenantId, pluginId], references: [tenantId, pluginId])
+
+  @@id([tenantId, pluginId])
+  @@map("tenant_plugin_config")
+}
+
+model TenantPluginAudit {
+  id         BigInt   @id @default(autoincrement())
+  tenantId   String   @map("tenant_id")
+  pluginId   String   @map("plugin_id")
+  capability String
+  method     String
+  status     String   // ok | blocked | rate_limited | content_blocked | error
+  reason     String?
+  at         DateTime @default(now())
+
+  install TenantPluginInstall @relation(fields: [tenantId, pluginId], references: [tenantId, pluginId])
+
+  @@index([tenantId, pluginId, at])
+  @@map("tenant_plugin_audit")
+}
