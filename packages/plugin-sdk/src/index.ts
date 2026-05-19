@@ -1,17 +1,78 @@
-import { z } from 'zod';
+export { PLUGIN_CONTRACT_VERSION, type PluginContractVersion } from './version.js';
 
-/**
- * Placeholder plugin contract. Real lifecycle/permissions/sandbox land in WGM-17.
- * Kept minimal here so the scaffold compiles end-to-end and downstream packages
- * can import a stable type-shape.
- */
-export const PluginManifestSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  version: z.string().regex(/^\d+\.\d+\.\d+/, 'semver'),
-  description: z.string().optional(),
-});
+export type { Plugin, StopReason } from './plugin.js';
+export type { PluginConfig, PluginContext } from './context.js';
 
-export type PluginManifest = z.infer<typeof PluginManifestSchema>;
+export {
+  PluginManifestSchema,
+  PluginIntentSchema,
+  PluginCapabilitySchema,
+  PluginResourceClassSchema,
+  PluginCommandSchema,
+  definePluginManifest,
+} from './manifest.js';
+export type {
+  PluginManifest,
+  PluginIntent,
+  PluginCapability,
+  PluginResourceClass,
+  PluginCommand,
+} from './manifest.js';
 
-export const SDK_VERSION = '0.0.0' as const;
+export type {
+  GatewayEvent,
+  GatewayEventKind,
+  MessageDTO,
+  MemberDTO,
+  MessageRef,
+  Emoji,
+  Member,
+  Message,
+  Channel,
+  CommandInteraction,
+  ComponentInteraction,
+} from './events.js';
+
+export type {
+  TenantId,
+  PluginId,
+  ChannelId,
+  UserId,
+  RoleId,
+  MessageId,
+  InteractionId,
+  GuildId,
+} from './ids.js';
+export {
+  TenantId as toTenantId,
+  PluginId as toPluginId,
+  ChannelId as toChannelId,
+  UserId as toUserId,
+  RoleId as toRoleId,
+  MessageId as toMessageId,
+  InteractionId as toInteractionId,
+  GuildId as toGuildId,
+} from './ids.js';
+
+export type {
+  DiscordCapabilityClient,
+  MessagePayload,
+  BanOptions,
+  ChannelCreateOptions,
+  InteractionResponse,
+  VoiceSession,
+} from './discord-capabilities.js';
+
+export type { StorageClient, KvClient, KvPage, PluginSqlClient } from './storage.js';
+export type { SchedulerClient } from './scheduler.js';
+export type { MetricsClient, Logger, Clock } from './observability.js';
+export type { SecretsClient } from './secrets.js';
+
+export {
+  CapabilityError,
+  ContentBlockedError,
+  RateLimitedError,
+  ChannelPolicyError,
+  PluginContractError,
+  NotImplementedError,
+} from './errors.js';
