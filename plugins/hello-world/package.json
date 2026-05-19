@@ -1,0 +1,40 @@
+{
+  "name": "@discord-manager/plugin-hello-world",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference plugin: greets new members in a configured channel.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "import": "./dist/manifest.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rimraf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@discord-manager/plugin-sdk": "workspace:*",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@discord-manager/config": "workspace:*",
+    "@types/node": "22.10.2",
+    "eslint": "9.17.0",
+    "rimraf": "6.0.1",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}
